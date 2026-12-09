@@ -38,6 +38,7 @@ package "Domain" {
 
     class Organization <<entity>> {
       +id: UUID
+      +name: String
       +slug: String
       +description: Text
     }
