@@ -2,30 +2,25 @@ name: Generate PlantUML diagrams
 
 on:
   push:
-    branches:
-      - master
-  workflow_dispatch:
-
-permissions:
-  contents: write
+    branches: [ master ]
+    paths: [ 'docs/puml/**' ]
 
 jobs:
   generate:
-    runs-on: ubuntu-latest
-    container: ghcr.io/brownbird-team/plantuml-image:latest
+    runs-on: debian
+    container: git.brownbird.eu/containers/docs-tools:latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Generate diagrams
         run: |
-          pwd
           mkdir -p docs/assets/puml
           plantuml -tpng -o "$PWD/docs/assets/puml" docs/puml/*.puml
 
       - name: Commit to repository
         run: |
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config --global --add safe.directory "${{ forgejo.workspace }}"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

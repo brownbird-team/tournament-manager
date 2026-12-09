@@ -1,0 +1,28 @@
+name: Generate documentation PDF
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate:
+    runs-on: debian
+    container: git.brownbird.eu/containers/docs-tools:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Generate diagrams
+        run: npm run build:docs
+
+      - name: Commit to repository
+        run: |
+          git config --global --add safe.directory "${{ forgejo.workspace }}"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A docs/deliverables
+          if ! git diff --cached --quiet; then
+            git commit -m "Regenerate PlantUML diagrams"
+            git push
+          fi
