@@ -11,7 +11,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Generate diagrams
+      - name: Generate new PDF
         run: npm run build:docs
 
       - name: Commit to repository
@@ -23,6 +23,6 @@ jobs:
 
           git add -A docs/deliverables
           if ! git diff --cached --quiet; then
-            git commit -m "Regenerate PlantUML diagrams"
+            git commit -m "Regenerate documentation PDF"
             git push
           fi
