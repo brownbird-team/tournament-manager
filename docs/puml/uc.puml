@@ -68,6 +68,7 @@ rectangle "Tournament manager" as bbtm {
   (UC-08 Pretraga organizacija) as UC_org_search
   (UC-11 Resetiranje API tokena organizacije) as UC_org_reset_token
   (UC-21 Izvršavanje akcija putem API-a) as UC_org_api
+  (UC-24 Izmjena vlasnika organizacije) as UC_org_owners
 
   ' Turniri
   (UC-09 Stvaranje novog turnira) as UC_tour_create
@@ -100,7 +101,6 @@ User -- UC_org_create
 User -- UC_tour_register
 
 Owner -- UC_org_settings
-Owner -- UC_org_delete
 Owner -- UC_tour_create
 Owner -- UC_tour_settings
 Owner -- UC_tour_kick
@@ -124,6 +124,9 @@ UC_tour_compete <.. UC_tour_chat : <<extend>>
 UC_tour_compete <.. UC_tour_report_problem : <<extend>>
 
 UC_org_settings <.. UC_org_reset_token : <<extend>>
+UC_org_settings <.. UC_org_owners : <<extend>>
+UC_org_settings <.. UC_org_delete : <<extend>>
+
 'UC_org_delete -[hidden]- UC_org_reset_token
 
 ' ================================================================
