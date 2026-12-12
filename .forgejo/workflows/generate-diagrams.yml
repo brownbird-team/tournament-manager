@@ -2,7 +2,6 @@ name: Generate PlantUML diagrams
 
 on:
   push:
-    branches: [ master ]
     paths: [ 'docs/puml/**' ]
 
 jobs:
