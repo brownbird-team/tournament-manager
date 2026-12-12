@@ -57,7 +57,6 @@ actor "Tetr.io Bot" as Tetrio <<external system>>
 rectangle "Tournament manager" as bbtm {
   ' Korisnički računi
   (UC-01 Prijava u sustav) as UC_login
-  (UC-02 Inicijalizacija korisničkog računa) as UC_register
   (UC-03 Izmjena podataka o korisniku) as UC_user_settings
   (UC-07 Pretraga korisnika) as UC_user_search
 
@@ -116,8 +115,6 @@ Admin -- UC_ban
 ' ================================================================
 ' Veze između slučajeva uporabe
 ' ================================================================
-
-UC_login ..> UC_register : <<include>>
 
 UC_tour_compete <.. UC_tour_report_result : <<extend>>
 UC_tour_compete <.. UC_tour_chat : <<extend>>

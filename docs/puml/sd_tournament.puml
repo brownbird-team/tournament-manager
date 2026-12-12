@@ -1,0 +1,25 @@
+' ================================================================
+' BrownBird Tournament manager
+'
+' Prikazuje tijek turnira
+'
+' Made by BrownBird Team (progi edition)
+' ================================================================
+
+@startuml sd_tournament
+title BrownBird Tournament Manager - tijek turnira
+
+state "Radna verzija" as Draft
+state "Otvorene Registracije" as Registration
+state "Check-in" as CheckIn
+state "Čeka na početak" as Ready
+state "Turnir u tijeku" as Ongoing
+state "Završetak" as Finished
+
+Draft --> Registration
+Registration --> CheckIn
+CheckIn --> Ready
+Ready --> Ongoing
+Ongoing --> Finished
+
+@enduml

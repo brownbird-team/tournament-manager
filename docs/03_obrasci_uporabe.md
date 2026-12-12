@@ -4,8 +4,6 @@
 
 ![](assets/puml/uc.png)
 
-
-
 ## Specifikacije obrazaca uporabe
 
 ### UC-01: Prijava u sustav
@@ -14,21 +12,10 @@
 |-------|------|
 | Primarni akter | Posjetitelj (A-05) |
 | Povezani zahtjevi | Nema |
-| Preduvjeti | Nalazi se na stranici za prijavu, ima postojeći račun na stranici |
+| Preduvjeti | Nalazi se na stranici za prijavu |
 | Glavni tijek | 1. Posjetitelj odabire autentifikacijskog poslužitelja (npr. tetr.io, Steam) <br> 2. Posjetitelj je preusmjeren na stranice vanjskog poslužitelja (oauth2 protokol) <br> 3. Posjetitelj izvršava potrebne korake autentifikacije <br> 4. Posjetitelj je preusmjeren natrag na stranice aplikacije <br> 5. Korisnik je preusmjeren na svoj dashboard |
-| Alternativni ili neuspješni tijekovi, ako postoje | **3a - Autentifikacijski poslužitelj nije dostupan:** korisnik dobiva poruku da pokuša kasnije |
-| Rezultat | Korisnik je autentificiran i podaci o novom korisniku su spremljeni u sustav |
-
-### UC-02: Inicijalizacija korisničkog računa
-
-| Polje | Opis |
-|-------|------|
-| Primarni akter | Posjetitelj (A-05) |
-| Povezani zahtjevi | Nema |
-| Preduvjeti | Prva prijava korisnika na sustav |
-| Glavni tijek | 1. Korisnik odabire svoje korisničko ime <br> 2. Korisnik je preusmjeren na svoj dashboard |
-| Alternativni ili neuspješni tijekovi, ako postoje |  **1a - Korisničko ime već postoji:** posjetitelju se javlja greška i traži se unos novog korisničkog imena |
-| Rezultat | Korisničko ime je pohranjeno u sustav i račun je spreman za uporabu |
+| Alternativni ili neuspješni tijekovi, ako postoje | **3a - Autentifikacijski poslužitelj nije dostupan:** korisnik dobiva poruku da pokuša kasnije <br> **5a - Račun na IDM-u nije povezan ni na jedan korisnički račun:** korisniku se dodjeljuje nasumično korisničko ime i preusmjeren je na svoj novi dashboard  |
+| Rezultat | Korisnik je autentificiran i podaci o korisniku i sjednici su spremljeni u sustav |
 
 ### UC-03: Izmjena podataka o korisniku
 
@@ -38,7 +25,7 @@
 | Povezani zahtjevi | F-02 |
 | Preduvjeti | Korisnik je prijavljen |
 | Glavni tijek | 1. Korisnik otvara postavke profila <br> 2. Unosi promjene (nickname, opis, banner) <br> 3. Aplikacija provjerava i sprema promjene |
-| Alternativni ili neuspješni tijekovi, ako postoje | **3a - Nevaljani unos (npr. prazan nickname)** Aplikacija vraća prethodne postavke |
+| Alternativni ili neuspješni tijekovi, ako postoje | **3a - Nevaljani unos (npr. prazan nickname):** Aplikacija korisniku prikazuje grešku s detaljima o neispravnom unosu |
 | Rezultat | Podatci o korisniku su izmjenjeni |
 
 ### UC-04: Stvaranje nove organizacije
@@ -251,3 +238,7 @@
 | Glavni tijek | 1. Vlasnik organizacije otvara stranicu za prijavljene probleme <br> 2. Riješava prijavljeni problem i šalje odgovor <br> 3. Aplikacija obavještava korisnika da je problem riješen |
 | Alternativni ili neuspješni tijekovi, ako postoje | Nema |
 | Rezultat | Vlasnik organizacije je odgovorio na prijavljeni problem |
+
+### UC-23: ...
+
+Nedostaje
