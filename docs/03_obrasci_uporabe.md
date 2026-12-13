@@ -249,3 +249,14 @@
 | Glavni tijek | 1. Natjecatelj pritišće tipku moji mečevi <br> 2. Natjecatelj odabire prvi sljedeći meč <br> 3. Na stranici meča, natjecatelj vidi podatke o meču i vrši interakciju sa protovinikom pomoću funkcionalnosti opisanih u drugim UC-ovima |
 | Alternativni ili neuspješni tijekovi, ako postoje | Nema |
 | Rezultat | Vlasnik organizacije je odgovorio na prijavljeni problem |
+
+### UC-24: Izmjena vlasnika organizacije
+
+| Polje | Opis |
+|-------|------|
+| Primarni akter | Vlasnik organizacije (A-03) |
+| Povezani zahtjevi | F-06 |
+| Preduvjeti | Korisnik ima potrebne ovlasti |
+| Glavni tijek | 1. Vlasnik organizacije otvara postavke organizacije <br> 2. Bira kojem korisniku želi oduzeti ulogu vlasnika ili upisuje korisničko ime korisnika kojem ulogu želi dodati <br> 3. Potvrđuje svoju akciju <br> 4. Sustav pohranjuje promjenu |
+| Alternativni ili neuspješni tijekovi, ako postoje | **2a - Odabir samog sebe:** Vlasnik organizacije ne može sam sebi ponovo dodati ili oduzeti ovlasti. Aplikacija ispisuje grešku. <br> **2b - Odabir drugog vlasnika za dodavanje:** Ako je korisnik već dodan neće biti među ponuđenima prilikom pretraživanja. <br> **4a - Istovremen zahtjev dvaju vlasnika:** Operacija provjere i oduzimanja ovlasti je atomična te će stoga jedan od vlasnika dobiti grešku. |
+| Rezultat | Lista vlasnika organizacije je izmijenjena |
