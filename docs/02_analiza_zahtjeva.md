@@ -44,7 +44,7 @@ Zbog lakšeg snalaženja, tablice ispod grupiraju funkcijske zahtjeve po dijelov
 | F-12 | Sustav omogućuje postojanje skica turnira koje nisu javno vidljive na stranici organizacije | srednji | IZ-04 | Vlasnik organizacije može spremiti turnir kao skicu i ona nije javno vidljiva. |
 | F-13 | Sustav omogućuje postavljanje liste vanjskih usluga koje korisnik mora imati povezane kako bi se prijavio na turnir te prijavu korisnicima koji zadovoljavaju uvjete | visoki | IZ-01, IZ-04 | Vlasnik organizacije može odrediti vanjske usluge koje korisnik mora imati povezane kako bi se mogao prijaviti na turnir. Korisnik koji ima sve obavezne vanjske usluge povezane se može prijaviti na turnir, a korisnik koji ih nema se ne može prijaviti na turnir. |
 | F-14 | Sustav omogućuje *check-in* korisnika prije početka turnira | visoki | IZ-01, IZ-03, IZ-04 | Prijavljeni natjecatelj prije početka turnira može potvrditi svoje sudjelovanje u turniru. Nakon potvrde korisnika o sudjelovanju, sustav evidentira da je korisnik izvršio *check-in*. |
-| F-15 | Sustav omogućuje podjelu natjecatelja u grupe, odabir maksimalnog broja natjecatelja po grupi, odabir broja natjecatelja koji prelaze u završnu fazu turnira po grupi | visoki | IZ-01, IZ-04 | Vlasnik organizacije može raspodijeliti natjecatelje u grupe, odrediti maksimalan broj natjecatelja u grupi te odrediti zadani broj natjecatelja iz grupe koji prelaze u završnu fazu turnira. Nijedna grupa ne smije sadržavati više natjecatelja nego je dozvoljeno maksimumom, a iz svake grupe samo zadani broj natjecatelja može prijeći u završnu fazu. Maksimalan broj članova u grupi nije nužno isti kao i maksimalan broj članova grupe koji mogu prijeći u završnu fazu. |
+| F-15 | Sustav omogućuje podjelu natjecatelja u grupe, odabir maksimalnog broja natjecatelja po grupi, odabir broja natjecatelja koji prelaze u završnu fazu turnira po grupi | visoki | IZ-01, IZ-04 | Vlasnik organizacije može raspodijeliti natjecatelje u grupe, odrediti maksimalan broj natjecatelja u grupi te odrediti zadani broj natjecatelja iz grupe koji prelaze u završnu fazu turnira. Nijedna grupa ne smije sadržavati više natjecatelja nego je dozvoljeno maksimumom, a iz svake grupe samo zadani broj natjecatelja može prijeći u završnu fazu. |
 | F-16 | Sustav podržava algoritme *swiss*, *round robin*, *single elimination* i *double elimination* | srednji | IZ-01, IZ-04 | Vlasnik organizacije može odabrati swiss, round robin, single elimination ili double elimination kao algoritam turnira. Za svaki algoritam, sustav generira raspored dvoboja i određuje napredovanje natjecatelja u skladu s algoritamskim pravilima. |
 | F-17 | Sustav omogućuje izmjenu postavki o fazi turnira, odjavu natjecatelja prije početka ili izlazak tijekom turnira | visoki | IZ-03, IZ-04 | Vlasnik organizacije može izmijeniti postavke faze turnira. Natjecatelj se može odjaviti iz turnira prije početka ili tijekom samog održavanja turnira. Sustav evidentira promjene i osvježava statuse natjecatelja. |
 | F-18 | Sustav omogućuje prikaz svih natjecatelja na turniru | srednji | IZ-02, IZ-04 | Korisnik može vidjeti listu svih natjecatelja na odabranom turniru, a lista odgovara evidentiranim natjecateljima na tom turniru. |
@@ -65,8 +65,8 @@ Zbog lakšeg snalaženja, tablice ispod grupiraju funkcijske zahtjeve po dijelov
 
 ## Nefunkcijski zahtjevi
 
-| ID | Opis | Prioritet | Izvor | Kriterij prihvaćanja |
-|----|------|-----------|-------|----------------------|
+| ID | Opis | Prioritet | Izvor | Način provjere |
+|----|------|-----------|-------|----------------|
 | NF-01 | Sustav mora podržavati barem 500 istovremenih korisnika, pri čemu vrijeme odziva barem 95% zahtjeva ne smije biti više od 2 sekunde, a udio neuspješnih zahtjeva mora biti manji od 1%. | niski | IZ-06 | Provođenjem testa opterećenja s 500 istovremenih korisnika tijekom 15 minuta utvrđuje se zadovoljava li sustav zadane uvjete. |
 | NF-02 | Sve funkcionalnosti koje Bot API podržava moraju se dokumentirati (sadržavati opis, način autentifikacije, ulazne parametre, očekivani odgovor, moguće pogreške i primjer korištenja). | niski | IZ-06 | Usporedbom dokumentacije s implementiranim API operacijama se utvrđuje jesu li se sve operacije dokumentirale i sadrže sva navedena svojstva. |
 | NF-03 | Dokumentacija sustava mora sadržavati opis projekta, analizu zahtjeva, obrasce uporabe, arhitekturu sustava, model podataka, upute za postavljanje i upute za korištenje sustava. | srednji | IZ-07 | Pregledom dokumentacije se utvrđuje sadrži li sve navedene stavke i jesu li one usklađene s najnovijom verzijom sustava i zahtjevima kolegija. |
@@ -77,65 +77,14 @@ Zbog lakšeg snalaženja, tablice ispod grupiraju funkcijske zahtjeve po dijelov
 
 ## Dionici i akteri
 
-| ID | Uloga | Opis| Obuhvaćeni funkcijski zahtjevi |
-|----|-------|-----|--------------------------------|
-| A-01 | Korisnik | Bilo koji korisnik koji posjeduje račun na instanci aplikacije. | F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-11, F-13, F-18, F-24, F-25 |
-| A-02 | Natjecatelj | Korisnik koji se prijavio na turnir. | F-04, F-13, F-14, F-17, F-18, F-21, F-22, F-23 |
-| A-03 | Vlasnik organizacije | Korisnik koji je postavljen kao jedan od vlasnika organizacije | F-05, F-06, F-07, F-08, F-09, F-10, F-11, F-12, F-13, F-15, F-16, F-17, F-18, F-19, F-20, F-22, F-23 |
-| A-04 | Administrator | Korisnik koji održava instancu aplikacije i ima potpune ovlasti. | F-26 |
-| A-05 | Posjetitelj | Posjetitelj stranice koji nije autentificiran. | F-01, F-07, F-11, F-18, F-24 |
-| A-06 | Bot | Program koji pristupa sustavu putem API-ja. Vezan je uz organizaciju | F-22, F-27 |
-
-Napomena: Natjecatelj i vlasnik organizacije imaju ovlasti korisnika sustava. Administrator ima i ovlasti vlasnika organizacija. 
-
-
-## Matrica sljedivosti zahtjeva
-
-| ID zahtjeva | Izvor | Akteri | Obrasci uporabe |
-|-------------|-------|--------|-----------------|
-| F-01 | IZ-02 | A-01, A-05 | UC-07 |
-| F-02 | IZ-02 | A-01 | UC-03 |
-| F-03 | IZ-01, IZ-02, IZ-06 | A-01 | Nedostaje |
-| F-04 | IZ-03 | A-01, A-02 | Nedostaje |
-| F-05 | IZ-04 | A-01, A-03 | Nedostaje |
-| F-06 | IZ-01, IZ-04 | A-01, A-03 | UC-04, UC-05, UC-06, UC-24 |
-| F-07 | IZ-01, IZ-02 | A-01, A-03, A-05 | UC-08 |
-| F-08 | IZ-04,IZ-06 | A-03 | UC-11 |
-| F-09 | IZ-04 | A-03 | UC-05 (nepotpuno) |
-| F-10 | IZ-01, IZ-04 | A-03 | UC-09, UC-10 |
-| F-11 | IZ-02, IZ-03, IZ-04 | A-01, A-03, A-05 | UC-10 (nepotpuno) |
-| F-12 | IZ-04 | A-03 | Nedostaje |
-| F-13 | IZ-01, IZ-04 | A-01, A-02, A-03 | UC-10, UC-12 |
-| F-14 | IZ-01, IZ-03, IZ-04 | A-02 | UC-13 |
-| F-15 | IZ-01, IZ-04 | A-03 | UC-10 |
-| F-16 | IZ-01, IZ-04 | A-03 | UC-10 |
-| F-17 | IZ-03, IZ-04 | A-02, A-03 | UC-10, UC-14, UC-15 |
-| F-18 | IZ-02, IZ-04 | A-01, A-02, A-03, A-05 | UC-16 |
-| F-19 | IZ-04 | A-03 | UC-16 |
-| F-20 | IZ-01, IZ-04 | A-03 | Nedostaje |
-| F-21 | IZ-03 | A-02 | UC-23 (predložena poveznica) |
-| F-22 | IZ-01, IZ-03, IZ-04 | A-02, A-03, A-06 | UC-17, UC-21 (predložena dodatna poveznica) |
-| F-23 | IZ-01, IZ-03, IZ-04 | A-02, A-03 | UC-18, UC-19, UC-22 |
-| F-24 | IZ-02 | A-01, A-05 | UC-07, UC-08 |
-| F-25 | IZ-01, IZ-06 | A-01 | Nedostaje |
-| F-26 | IZ-05 | A-04 | UC-20 (djelomično) |
-| F-27 | IZ-01, IZ-04, IZ-06 | A-06 | UC-21 |
-
-Napomena: potrebno uskladiti s ispravljenim obrascima uporabe!
-
-
-### Sljedivost nefunkcijskih zahtjeva
-
-| ID zahtjeva | Izvor | Metoda provjere |
-|-------------|-------|-----------------|
-| NF-01 | IZ-06 | Testiranje opterećenja i mjerenje vremena odziva |
-| NF-02 | IZ-06 | Pregled dokumentacije Bot API-ja |
-| NF-03 | IZ-07 | Pregled projektne dokumentacije |
-| NF-04 | IZ-06 | Ispitivanje postupka postavljanja sustava |
-| NF-05 | IZ-01, IZ-06 | Dodavanje testnog plugina i provjera postojećih funkcionalnosti |
-| NF-06 | IZ-06 | Ispitivanje graničnih vrijednosti operacija |
-| NF-07 | IZ-06 | Dodavanje testnog prijevoda korisničkog sučelja |
-
+| ID | Odnos prema sustavu| Obuhvaćeni funkcijski zahtjevi |
+|----|--------------------|--------------------------------|
+| A-01 | Korisnik ; Bilo koji korisnik koji posjeduje račun na instanci aplikacije. | F-01: prikaz podataka, F-02: izmjena podataka, F-03: spajanje vanjskih servisa, F-04: pregled nadolazećih turnira, F-05: prikaz organizacije kojima je nadležan, F-06: stvaranje novih i izmjena postojećih organizacija kojima je vlasnik, F-07: javni prikaz podataka o organizaciji, F-11: prikaz podataka o turniru, F-13: lista obaveznih vanjskih usluga, F-18: prikaz svih natjecatelja turnira, F-24: pretraživanje korisnika i organizacija, F-25: dodavanje načina autentifikacije putem pluginova |
+| A-02 | Natjecatelj ; Korisnik koji se prijavio na turnir. | F-04: pregled nadolazećih turnira, F-05: prikaz organizacije kojima je nadležan, F-13: lista obaveznih vanjskih usluga, F-14: check-in korisnika, F-17: kao vlasnik mijenja postavke turnira; kao natjecatelj se može odjaviti iz turnira, F-18: prikaz svih natjecatelja turnira, F-21: prikaz nadolazećih dvoboja, F-22: unso rezultata ako je vlasnik omogućio, F-23: web chat za vrijeme dvoboja i komunikacija s organizatorom |
+| A-03 | Vlasnik organizacije ; Korisnik koji je postavljen kao jedan od vlasnika organizacije | F-05: prikaz organizacije kojima je nadležan, F-06: stvaranje novih i izmjena postojećih organizacija kojima je vlasnik, F-07: javni prikaz podataka o organizaciji, F-08: kreiranje API tokena, F-09: izbacivanje korisnika, F-10: kreiranje turnira i postavljanje osnovnih podataka, F-11: prikaz osnovnih podataka turnira; prikaz svih turnira organizacije, F-12: skice turnira (nisu javne), F-13: uvjet liste povezanih vanjskih usluga kod natjecatelja, F-15: kreiranje grupa natjecatelja; određivanje maksimalnog broja natjecatelja u grupi i maksimalnog broja natjecatelja iz grupe koji mogu ići u završnu fazu, F-16: 4 vrte algoritma igranja, F-17: kao vlasnik mijenja postavke turnira; kao natjecatelj se može odjaviti iz turnira, F-18: prikaz svih natjecatelja turnira, F-19: diskvalifikacija natjecatelja sa turnira, F-20: odabit liste vidljivih widgeta, F-22: ručni unos rezultata; omogućavanje unosa natjecateljima, F-23: web chat za vrijeme dvoboja i komunikacija s organizatorom |
+| A-04 | Administrator ; Korisnik koji održava instancu aplikacije i ima potpune ovlasti. | F-26: izbacivanje korisnika iz sustava; brisanje organizacija; pregled korisnika i njegovih podataka |
+| A-05 | Posjetitelj ; Posjetitelj stranice koji nije autentificiran. | F-01: javni pirkaz podataka o korisniku, F-07: javni prikaz podataka o organizaciji, F-11: prikaz osnovnih podataka o turniru; prikaz svih turnira organizacije, F-18: prikaz svih natjecatelja turnira, F-24: pretraživanje korisnika i organizacija |
+| A-06 | Bot ; Program koji pristupa sustavu putem API-ja. Vezan je uz organizaciju | F-22: mogućnost unosa rezultata, F-27: interakcija s web chatom; upis rezultata; pristup podacima o stanju turnira |
 
 ## Ograničenja i pretpostavke
 
@@ -147,7 +96,56 @@ Napomena: potrebno uskladiti s ispravljenim obrascima uporabe!
 | AS-01 | Vanjski servisi na koje se sustav oslanja bit će stabilni i pouzdani| Prepostavka o dostupnosti vanjskih servisa | Zbog nedostupnosti vanjskih servisa, autentifikacija korisnika i povezivanje računa mogu postati privremeno nedostupni. |
 | AS-02 | Opterećenje sustava neće značajno prelaziti 500 istovremenih korisnika| Pretpostavka o opterećenju sustava, NF-01 | Sustav se ispituje s 500 istovremenih korisnika. Pri većem opterećenju nije zajamčeno da će se ostvariti kriteriji sustava iz NF-01. |
 
+## Značajne promjene zahtjeva
+
+| Datum | ID zahtjeva | Promjena i razlog | Dogovoreno s / dokaz |
+|-------|-------------|-------------------|----------------------|
+
+## Sljedivost zahtjeva
+
+| ID zahtjeva | Obrazac uporabe / modul | Arhitekturna realizacija | Ispitivanje / provjera |
+|-------------|-------------------------|--------------------------|------------------------|
+| F-01 | UC-07 | Web klijent; Korisnički API; Upravitelj korisnicima | Pregled javnih profila bez potrebe za prijavom. |
+| F-02 | UC-03 | Web klijent; Korisnički API; Upravitelj korisnicima | Promjena podataka i njihovo ažuriranje. |
+| F-03 | Povezivanje vanjskih servisa | Web klijent; Korisnički API; Upravitelj korisnicima | Povezivanje s vanjskim servisom i njegovo uklanjanje. |
+| F-04 | Pregled nadolaećih turnira | Web klijent; Korisnički API; Upravitelj turnira | Provjera prikaza vlastitih nadolazećih turnira. |
+| F-05 | Pregled vlastitih organizacija | Web klijent; Korisnički API; Upravitelj organizacijama | Provjera prikaza organizacija s obzirom na ovalsti korisnika. |
+| F-06 | UC-04, UC-05, UC-06, UC-24 | Web klijent; Korisnički API; Upravitelj organizacijama | Svaranje, izmjena i brisanje organizacije te provera ovlasti. |
+| F-07 | UC-08 | Web klijent; Korisnički API; Upravitelj organizacijama | Pregled javnih podataka organizacije bez potrebe za prijavom. |
+| F-08 | UC-11 | Web klijent; Korisnički API; Upravitelj organizacijama; Bot API | Kreiranje API tokena i izvršavanje operacija koje su dopuštene. |
+| F-09 | UC-05 | Korisnički API; Upravitelj organizacijama | Izbacivanje korisnika. |
+| F-10 | UC-09, UC-10 | Web klijent; Korisnički API; Upravitelj turnira | Kreiranje turnira i provjera podataka turnira. |
+| F-11 | UC-10 | Web klijent; Korisnički API; Upravitelj turnira | Provjera prikaza i redoslijeda turnira. |
+| F-12 | Stvaranje skice turnira | Web klijent; Korisnički API; Upravitelj turnira | Stvaranje skice i provjera je li javno vidljiva. |
+| F-13 | UC-10, UC-12 | Korisnički API; Upravitelj turnira; Upravitelj korisnicima | Prijava na turnir sa svim obaveznim servisima i prijava bez svih obaveznih servisa. |
+| F-14 | UC-13 | Web klijent; Korisnički API; Upravitelj turnira | Potvrđivanje sudjelovanje i provjera evidentiranog statusa korisnika. |
+| F-15 | UC-10 | Upravitelj turnira; PostgreSQL | Provjera broja članova u grupama i broj natjecatelja koji prolaze u završnu fazu. |
+| F-16 | UC-10 | Upravitelj turnira | Provjera generiranog rasporeda turnira i napredovanja natjecatelja za sva 4 algoritma. |
+| F-17 | UC-10, UC-14, UC-15 | Web klijent; Korisnički API; Upravitelj turnira | Izmjena postavki faze turnira, odjava iz turnira i izlazak iz turnira. |
+| F-18 | UC-16 | Web klijent; Korisnički API; Upravitelj turnira | Usporedba evidencije natjecatelja s prikazanim natjecateljima. |
+| F-19 | UC-16 | Korisnički API; Upravitelj turnira | Diskvalifikacija natjecatelja i provjera zabrane sudjelovanja. |
+| F-20 | Odabir widgeta | Web klijent; Korisnički API; Upravitelj turnira | Biranje  i spremanje widgeta koji će se prikazati. |
+| F-21 | UC-23 | Web klijent; Korisnički API; Upravitelj turnira | Provjera prikazanih nadolazećih dvoboja korisnika. |
+| F-22 | UC-17, UC-21 | Web klijent; Korisnički API; Bot API; Upravitelj turnira | Provjera ovlasti te pisanje rezultata koristeći sva tri načina. |
+| F-23 | UC-18, UC-19, UC-22 | Web klijent; Web chat upravitelj; WebSocket | Slanje poruka, zaključavanje chata i pozivanje organizatora u chat. |
+| F-24 | UC-07, UC-08 | Web klijent; Korisnički API; Upravitelj korisnicima; Upravitelj organizacijama | Pretraživanje postojećih i nepostojećih korisnika i organizacija. |
+| F-25 | Dodavanje pluginova | Upravitelj korisnicima; Web klijent | Dodavanje načina autentifikacije i prikaz odgovarajućih widgeta. |
+| F-26 | UC-20 | Web klijent; Korisnički API; Upravitelj korisnicima; Upravitelj organizacijama | Provjera administratorskih funkcionalnosti i ovlasti. |
+| F-27 | UC-21 | Bot API; Upravitelj turnira; Web chat upravitelj | Provjera svih API operacija i provjera ovlasti. |
+| | | | |
+| NF-01 | Performanse sustava | Cjelokupni sustav | Test opterećenja (500 korisnika tijekom 15 minuta). |
+| NF-02 | Dokumentacija Bot API-ja | Bot API | Usporedba dokumentacije i implementiranih API oepracija. |
+| NF-03 | Projektna dokumentacija | Projektna dokumentacija | Pregled aktualnosti dokumentacije sa sadržajem sustava. |
+| NF-04 | Postavljanje sustava | Postavljanje sustava pomoću Podmana | Postavljanje i pokretanje sustava koristeći dokumentirane korake. |
+| NF-05 | Proširivost sustava | Modularna arhitektura; Upravitelj korisnicima | Dodavanje testnog plugina i provjera svih pluginova. |
+| NF-06 | Ograničenja operacija | Korisnički API; Bot API; Web chat upravitelj | Ispitivanje graničnih vrijendosti i zahtjeva koji prekoračuju zadane vrijednosti. |
+| NF-07 | Višejezičnost | Web klijent; SvelteKit | Dodavanje prijevoda  |
 
 
-NAPOMENE:
-> Navedeni izvori zahtjeva i predložene mjerljive vrijednosti nefunkcijskih zahtjeva predstavljaju radni prijedlog koji treba pregledati i potvrditi.
+## Pregled zahtjeva
+
+| Kontrolna točka | Povratna informacija ili nalaz | Odluka o zahtjevu ili opsegu |
+|-----------------|--------------------------------|------------------------------|
+| Iteracija 1 | Nedostaju izvori, kriteriji prihvaćanja, mjerljivost nefunkcijskih zahtjeva i sljedivost. | Nadopuna analize zahtjeva. |
+| Demo 2 | Na čekanju | Na čekanju |
+| Završni pregled | Na čekanju | Na čekanju |
