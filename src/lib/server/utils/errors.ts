@@ -90,3 +90,7 @@ export class FormError extends UserError {
         }
     }
 }
+
+export class ImageNotFoundError extends UserError {}
+
+export class ImageValidationError extends UserError {}

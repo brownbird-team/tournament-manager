@@ -1,5 +1,16 @@
 import { db } from "./db";
 
+// ENV file
+import {
+    IMAGE_STORAGE_PATH,
+    MAX_IMAGE_SIZE,
+    ALLOWED_IMAGE_TYPES,
+    PROFILE_IMAGE_HEIGHT,
+    PROFILE_IMAGE_WIDTH,
+    JPEG_QUALITY
+} from "$app/env/private"
+
+
 // Plugins
 import pluginRegistry from '#config/plugins.server.ts';
 
@@ -35,7 +46,14 @@ export const userSessionRepo =
     new UserSessionRepository(db);
 
 export const imageRepo = 
-    new ImageRepository()
+    new ImageRepository({
+        storagePath: IMAGE_STORAGE_PATH,
+        maxSize: MAX_IMAGE_SIZE,
+        allowedTypes: ALLOWED_IMAGE_TYPES,
+        profileImageHeight: PROFILE_IMAGE_HEIGHT,
+        profileImageWidth: PROFILE_IMAGE_WIDTH,
+        jpegQuality: JPEG_QUALITY
+    })
 
 // Service instances
 export const authService = new AuthService(
