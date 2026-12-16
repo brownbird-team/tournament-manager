@@ -25,7 +25,7 @@
 	:global(body) {
 		margin: 0;
 		font-family: 'Inter', sans-serif;
-		background-color: (--color-bg);
+		background-color: var(--color-bg);
 	}
 
 	.app_container {
